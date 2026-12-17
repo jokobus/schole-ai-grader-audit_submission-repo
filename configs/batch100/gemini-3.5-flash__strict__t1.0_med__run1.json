@@ -1,0 +1,23 @@
+{
+  "batch": "batch100",
+  "model": "gemini-3.5-flash",
+  "prompt": "strict",
+  "run": 1,
+  "run_name": "gemini-3.5-flash__strict__t1.0_med__run1",
+  "temperature": 1.0,
+  "thinking_level": "MEDIUM",
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 20,
+  "timeout": 120,
+  "prompt_sha256": "0655c109db2d4121",
+  "executed_at": "2026-12-09T11:05:09+00:00",
+  "n_items": 100,
+  "n_failed": 0,
+  "mean_latency_s": 2.82,
+  "p95_latency_s": 4.36,
+  "legacy_import": false,
+  "notes": "Combined H001..H050 (batch1) + H051..H100 (batch2)"
+}

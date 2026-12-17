@@ -1,0 +1,365 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\setlength{\textfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{3pt}
+\addtolength{\textwidth}{0.24in}
+\addtolength{\hoffset}{-0.12in}
+\addtolength{\textheight}{0.20in}
+\addtolength{\voffset}{-0.08in}
+\linespread{0.965}
+
+\begin{document}
+
+\title{Who Grades the Grader? Auditing Meaning Alignment, Style Robustness, and Cost-Aware Routing in an Educational LLM Grader}
+
+\author{
+  \IEEEauthorblockN{Jakob F\"urst, Seyyed Erfan Mousavian, Maryam Tavasoli Naeini}
+  \IEEEauthorblockA{Students at EPFL, Lausanne, Switzerland\\
+  Email: \{jakob.furst, erfan.mousavian, maryam.tavasolinaeini\}@epfl.ch}
+}
+
+\maketitle
+
+\begin{abstract}
+Adaptive tutoring platforms increasingly rely on large language models (LLMs) to grade open-ended student responses in real time, updating mastery estimates and subsequent exercises. We audit the deployed Schol\'e Ariadne grader across $N=2{,}089$ cleaned production interactions ($2{,}061$ substantive responses), a unified $n=100$ benchmark graded independently by all three authors, an unlabeled $n=250$ counterfactual robustness sample, and an $n=50$ iterative-rewrite trajectory study. Four main findings emerge. First, moderate inter-human consistency (Fleiss' $\kappa=0.520$, Krippendorff's $\alpha=0.521$) reflects a smooth strictness spectrum rather than erratic labeling under Dawid--Skene expectation-maximization (EM) modeling. Second, instruction framing dominates model capacity and complex workflows: a simple meaning-first prompt reaches $87.0\%$ accuracy ($\kappa=0.742$, $[0.60, 0.86]$ 95\% confidence interval, CI) on both \emph{Gemini 3.5 Flash} (Med: medium thinking, $3.07$\,s mean latency) and \emph{Gemini 4 Neon} (Low: low thinking, $8.00$\,s), outperforming rigid rubrics ($54.0$--$72.0\%$, $\kappa=0.13$--$0.46$), live production ($86.0\%$, $\kappa=0.721$), hand-calibrated variants ($86.0\%$, $\kappa=0.722$), and multi-agent pipelines across the full benchmark ($77.8$--$86.0\%$, $35.7$--$105.5$\,s), while heavy thinking degrades accuracy and triggers timeouts. Third, double-rewriting removes observational polish confounding (average treatment effect $\text{ATE}=+0.004$ vs.\ $+0.426$ naive) while injected factual contradictions sharply reduce pass rates ($\text{ATE}=-0.456$ to $-0.716$); a $2\times 2$ mitigation factorial ($n=98$, $5$ repeats) confirms $\ge 98.0\%$ majority stability with no significant gain from High thinking or style-invariant prompts. Fourth, after Benjamini--Hochberg (BH) false-discovery-rate (FDR) correction ($n=981$), no single-item grader significantly predicts next-activity success ($q_{\text{BH}}=0.482$), while post-answer cascades save $46$--$63\%$ compute cost at $94$--$95\%$ frontier fidelity.
+\end{abstract}
+
+\section{Introduction}
+Open-ended short-answer questions assess learner comprehension more directly than multiple-choice items, but deploying them in adaptive tutoring requires trustworthy automated scoring. On Schol\'e's Ariadne learning platform, each open response sends the question, reference solution, evaluation criteria, learner prose, and surrounding context to an LLM grader whose binary \emph{correct}/\emph{incorrect} decision drives mastery tracking and remedial branching~\cite{n2audit2026}. Auditing whether that grader is accurate, unbiased toward superficial writing polish, and compute-efficient is essential before relying on it at scale~\cite{williamson2012automated,bavaresco2025llms}.
+
+\textbf{Gaps in the prior internal audit.} A preliminary platform study~\cite{n2audit2026} examined anonymized first-attempt open answers (predominantly English alongside Spanish, German, and French). Lacking human ground truth, it compared the live production grader (passing roughly half of answers) against four external models under a stricter audit rubric (passing $30$--$40\%$) and tested whether verdicts predicted the next key-scored exercise. That design left three questions unresolved:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{Inter-rater agreement vs.\ true accuracy~\cite{uebersax1988validity}:} Disagreement between a live grader and a stricter rubric cannot separate live over-leniency from rubric over-strictness without multi-rater human labels and latent error-rate modeling~\cite{dawid1979maximum}.
+  \item \emph{Behavioural validity under multiple testing:} Only one of eight uncorrected follow-up tests reached $p<0.05$, leaving downstream predictive validity unverified under formal FDR control~\cite{benjamini1995controlling}.
+  \item \emph{Style bias and cost efficiency:} Whether surface polish inflates pass rates~\cite{zheng2023mtbench,reber2025rate} and whether lightweight routing can replace expensive frontier models remained unknown.
+\end{enumerate}
+
+We structure the audit across four sections: \textbf{Sec.~\ref{sec:rq0}} resolves why human raters diverge (Dawid--Skene EM) and validates a full-corpus proxy; \textbf{Sec.~\ref{sec:rq1}} quantifies how prompt wording, model scale, thinking depth, temperature, and multi-agent pipelines affect accuracy, calibration, and latency; \textbf{Sec.~\ref{sec:rq2}} separates conceptual grading from writing polish using perturbations, double-rewrites, and style-mitigation factorials; and \textbf{Sec.~\ref{sec:rq3}} audits $N=2{,}089$ live decisions, tests downstream predictive validity under BH FDR control, and evaluates cost-aware model cascades.
+
+\section{Dataset, Human Labels, and Reference Selection}\label{sec:rq0}
+\textbf{Study layers and hygiene filtering.} Starting from the production export of non-research first-attempt student responses, we retain $N=2{,}089$ unique interactions ($1{,}910$ English, $115$ Spanish, $61$ German, $3$ French; spanning $1{,}339$ explanation, $374$ identification, $236$ open-generation, and $140$ other tasks). We evaluate across three clearly separated layers: (i) a \textbf{unified three-rater human benchmark} ($n=100$ items drawn in two equal $50$-item rounds using seed $13$, with all three authors grading independently and ten extra items from one rater excluded); (ii) an \textbf{unlabeled counterfactual robustness set} ($n=250$ items plus $n=50$ six-step iterative chains), requiring no human labels since it tests within-item stability; and (iii) the \textbf{full production corpus} ($N=2{,}089$). Because blank inputs or explicit ``I don't know'' tokens inflate agreement, a deterministic filter flags $28/2{,}089$ non-attempts ($16$ uncertainty phrases, $4$ punctuation-only, $8$ fragments $\le 2$ characters; live pass shifts $49.8\% \to 50.5\%$, $n=2{,}061$ clean), alongside $1/100$ ($47.0\% \to 47.5\%$) in the human benchmark and $4/250$ ($44.4\% \to 45.1\%$) in the counterfactual set. Every audited meaning-first grader and production fail $0/28$ flagged inputs (\emph{Gemini 2.5 Flash} (def.: default thinking) passes $1/28$), so filtering shifts human-benchmark $\kappa$ by only $-0.002$ to $-0.003$. All raw text stays outside Git.
+
+\textbf{Why human raters appear to disagree.} To avoid biasing judgments toward a negotiated threshold, the three authors intentionally did not define a strict shared rubric beforehand, instead grading all $100$ items independently and blind to learner identity and automated outputs (using standard machine translation such as DeepL when inspecting unfamiliar non-English responses; $64$ unanimous, $36$ split, majority pass rate $53.0\%$). Pass rates differed systematically across raters ($56.0\%$, $52.0\%$, and $45.0\%$), yielding $75.0$--$77.0\%$ pairwise agreement, Cohen's $\kappa=0.50$--$0.55$~\cite{cohen1960}, Fleiss' $\kappa=0.520$~\cite{fleiss1971}, and Krippendorff's $\alpha=0.521$. Chronologically, Raters 1 and 2 stayed steady across the two $50$-item rounds ($60.0\% \to 52.0\%$ and $52.0\% \to 52.0\%$), whereas Rater 3 relaxed from $32.0\%$ in the first half ($\kappa=0.439$) to $58.0\%$ in the second ($\kappa=0.597$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.74\linewidth]{../results/figures/fig_dawid_skene_batch100.pdf}
+  \caption{Dawid--Skene latent true-positive rate vs.\ false-positive rate (400-bootstrap 95\% CIs) on the unified human benchmark ($n=100$, human plus automated panel). Human raters trace a clear threshold curve, while meaning-first \emph{Gemini 3.5 Flash} (Med) and \emph{Gemini 4 Neon} (Low) achieve $0.983$ sensitivity and $0.929$ specificity.}
+  \label{fig:ds_100}
+\end{figure}
+
+To separate random noise from differences in grading stringency, we fit the binary Dawid--Skene EM latent-class model~\cite{dawid1979maximum} jointly across all three human raters and four core automated graders (Fig.~\ref{fig:ds_100}, Jeffreys $0.5$ smoothing, $400$ bootstrap resamples; estimated latent pass prevalence $0.405$ $[0.32, 0.55]$). The model confirms that human raters trade sensitivity against specificity along a clean receiver operating characteristic (ROC) curve: Rater 1 is lenient ($0.988$ sensitivity, $0.734$ specificity), whereas Rater 3 is conservative ($0.813$ sensitivity, $0.797$ specificity). Both \emph{Gemini 3.5 Flash} (Med) and \emph{Gemini 4 Neon} (Low) reach identical latent accuracy ($0.983$ sensitivity, $0.929$ specificity), exceeding the live production grader ($0.954$ sensitivity, $0.860$ specificity); all runs use sampling temperature $T=1.0$ unless noted otherwise (custom temperatures are ignored and default to $1.0$ on \emph{Gemini 4}). Importantly, human ratings themselves are not an infallible gold standard: $36/100$ benchmark items split $2$--$1$, individual human latent specificity spans only $0.714$--$0.797$, and Rater 3 shifted across rounds. On the $64$ unanimous items, meaning-first \emph{Gemini 3.5 Flash} (Med) agrees $95.3\%$ ($93.8\%$ for \emph{Gemini 4 Neon} (Low)), whereas disagreements concentrate in the $36$ split items ($72.2\%$ and $75.0\%$). Under Dawid--Skene EM, well-prompted models surpass every individual human rater in combined sensitivity and specificity, meaning raw disagreement against a noisy human majority likely understates true model quality (label-free scaling in Appendix Table~\ref{tab:ds_all} agrees, subject to shared-pretraining caveats).
+
+\textbf{Validating an unbiased full-corpus proxy.} Using the first $50$ three-rater items strictly for candidate screening before evaluating the full $100$-item benchmark (and checking the held-out second half separately, where meaning-first configurations reached $84.0$--$86.0\%$ accuracy and $\kappa=0.685$--$0.725$), the untuned \emph{meaning-first} prompt tied at top performance on both \emph{Gemini 3.5 Flash} (Med; $87.0\%$ accuracy, $\kappa=0.742$ $[0.60, 0.86]$, $\text{ROC-AUC}=0.928$, $\text{ECE}=0.045$) and \emph{Gemini 4 Neon} (Low; $\kappa=0.742$, $\text{ROC-AUC}=0.946$, $\text{ECE}=0.083$). We selected the $3.03$\,s \emph{Gemini 3.5 Flash} (Med) run as our full-corpus \emph{silver reference} ($0$ failed parses across $2{,}089$ items) while explicitly treating it as a calibrated proxy rather than ground truth.
+
+\section{Prompt Framing, Capacity, Reasoning, and Multi-Agent Scaling}\label{sec:rq1}
+We evaluate how prompt wording, model capacity, thinking depth, and multi-agent deliberation shape alignment with the $n=100$ three-rater majority (Fig.~\ref{fig:ablation_100}; extended eight-run comparisons appear in Appendix Table~\ref{tab:multi_agent_comparison}):
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.52\textwidth]{../results/figures/fig_prompt_ablation_batch100.pdf}
+  \caption{Cohen's $\kappa$ with 95\% bootstrap CIs (left) and false-positive vs.\ false-negative error counts (right) against three-rater majority on the $n=100$ benchmark. Prompt wording drives a $+0.61$ swing in $\kappa$, whereas heavy multi-agent loops fail to beat single-pass meaning-first grading.}
+  \label{fig:ablation_100}
+\end{figure*}
+
+\textbf{1. Prompt framing dwarfs model capacity.} Instructing a model to require textbook phrasing fails nearly half of valid responses: the strict baseline drops to $54.0$--$58.0\%$ accuracy ($\kappa=0.13$--$0.20$, $42$--$46$ false negatives on $100$ items, McNemar $p<0.001$ vs.\ production) regardless of model size. Standard and overly cautious rubrics (``no unstated inference'') remain far too harsh ($67.0$--$72.0\%$, $\kappa=0.36$--$0.46$, $28$--$33$ false negatives). Switching to an explicit meaning-first prompt that rewards core conceptual understanding over phrasing or spelling cuts false negatives fourfold ($11/100$) and lifts accuracy to $84.0\%$ on \emph{Gemini 2.5 Flash} (def.) and $87.0\%$ on both \emph{Gemini 3.5 Flash} (Med) and \emph{Gemini 4 Neon} (Low). Hand-tuning instructions on the first $50$-item split (\emph{Calibrated}) did not generalize better ($86.0\%$, $\kappa=0.722$).
+
+\textbf{2. Excessive reasoning and complex loops backfire.} Raising \emph{Gemini 4 Neon} from (Low) ($8.00$\,s mean latency) to high thinking (High; $12.30$\,s, $p95=44.98$\,s) reduced accuracy from $87.0\%$ ($\kappa=0.742$) to $83.0\%$ ($\kappa=0.665$), while XHigh thinking failed on $8$--$14\%$ of items at $p95>180$\,s (Appendix Table~\ref{tab:lat_summary}). As Item~4 details, neither initial nor expanded multi-agent review pipelines beat the $87.0\%$ single-pass baselines.
+
+\textbf{3. Temperature stability and continuous score calibration.} Toggling temperature $T=0.0$ vs.\ $1.0$ on the $50$-item dev subset preserved $90.0\%$ accuracy ($\kappa=0.80$) on \emph{Gemini 3.5 Flash} (Med), and three default passes flipped $6.0\%$ of verdicts (Fleiss' $\kappa=0.920$, vs.\ $2.0\%$ / $\kappa=0.972$ on \emph{Gemini 4 Neon} (High)). Partial-credit scores correlate strongly with $0$--$3/3$ human votes ($\rho=0.835$ for \emph{Gemini 3.5 Flash} (Med), $\rho=0.847$ for \emph{Gemini 4 Neon} (Low) on $n=100$; Appendix Fig.~\ref{fig:cal_100}).
+
+\textbf{4. Sequential review and parallel grading.} To test whether independent critique, dual-grader consensus, or withholding reference materials reduces single-pass false rejections on ambiguous items without rubric overfitting, we evaluated eight multi-agent configurations ($800$ run-item calls across the $n=100$ benchmark; Appendix Table~\ref{tab:multi_agent_comparison}): sequential grade--review--adjudicate pipelines and parallel dual grading (keeping the first verdict only when both graders agree, their score gap is $\le 0.30$, neither requests context, and both parse validly; otherwise adjudicating). All runs placed \emph{Gemini 4 Neon} (High) first, \emph{Gemini 4 Carbon} (Med) or \emph{Gemini 4 Hydrogen} (High) second, and \emph{Gemini 4 Carbon} (High) as adjudicator, varying reference visibility (always shown, adjudicator-on-request, or withheld) and framing (criteria-strict vs.\ learner-focused \emph{Fair} prompts). Switching to \emph{Fair} prompts halved false rejections ($11.0\%$ vs.\ $21.2\%$) and lifted sequential review to $86.0\%$ majority agreement ($93.8\%$ unanimous, $72.2\%$ split; lowest soft-label Brier score $B=\operatorname{mean}[(s-q)^2]=0.045$ vs.\ $0.047$ on the $88$-item common valid subset, where $q=t/3$), with \emph{Fair} parallel grading reaching $85.9\%$ under \emph{Hydrogen}. Neither matched single-pass \emph{Gemini 3.5 Flash} (Med) or \emph{Gemini 4 Neon} (Low) ($87.0\%$; $88.2\%$ vs.\ $85.9\%$ across $85$ shared valid items), while incurring $25/800$ ($3.1\%$) missing verdicts, $92$ adjudications ($11.5\%$; fixing two majority errors while adding five), and $48.4$\,s mean latency vs.\ $3.0$\,s for \emph{Gemini 3.5 Flash} (Med).
+
+\section{Understanding vs.\ Presentation Bias}\label{sec:rq2}
+A core concern in automated grading~\cite{zheng2023mtbench} is whether LLMs pass well-written fluff or penalize spelling mistakes. In observational platform data, superficial fluency correlates spuriously with correctness because better-prepared students also write clearer prose. We isolate causal presentation effects on our unlabeled $n=250$ counterfactual set (plus $n=50$ iterative chains) using two controlled interventions:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{Deterministic surface perturbations:} Applying UK/US spelling swaps, mild or heavy character typos, stripped punctuation/lowercasing, and mild grammar noise flips only $2.8$--$4.0\%$ of \emph{Gemini 3.5 Flash} (Med) verdicts ($|\Delta\text{pass}|\le 1.2\%$) and $1.6$--$2.8\%$ on \emph{Gemini 4 Neon} (Low; $|\Delta\text{pass}|\le 0.4\%$).
+  \item \emph{Causal double-rewriting via RATE~\cite{reber2025rate}:} To remove off-target edits made by an LLM rewriter (e.g., quietly fixing grammar when asked to inject polish), RATE removes the target attribute ($Y_0$) and re-applies it ($Y_1$) per item, yielding an unbiased within-item ATE across treated and untreated baselines ($\text{ATT}$ and $\text{ATU}$).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.74\linewidth]{../results/figures/fig_rate_batch2.pdf}
+  \caption{Observational correlation vs.\ single-rewrite and RATE double-rewrite causal estimates ($n=250$ counterfactuals). Observational comparisons falsely assign $+0.33$--$0.43$ pass-rate gains to polish and verbosity, whereas RATE isolates zero causal style bias alongside sharp penalties for factual contradictions.}
+  \label{fig:rate_250}
+\end{figure}
+
+As Fig.~\ref{fig:rate_250} and Appendix Table~\ref{tab:pert_rate} show, observational style contrasts severely mislead ($+0.426$ $[0.32, 0.54]$ on \emph{Gemini 3.5 Flash} (Med); $+0.330$ $[0.21, 0.44]$ on \emph{Gemini 4 Neon} (Low)), whereas RATE recovers an ATE indistinguishable from zero for prose polish ($+0.004$ $[-0.03, 0.04]$ on both) and verbosity ($-0.004$ on \emph{3.5 Flash}; $+0.004$ on \emph{4 Neon}, where small opposing $+0.063$ and $-0.057$ baseline shifts cancel). Conversely, injecting a factual contradiction drops pass rates sharply ($\text{ATE}=-0.456$ $[-0.52, -0.39]$ on \emph{3.5 Flash}; $-0.716$ $[-0.77, -0.66]$ on \emph{4 Neon}), while single-rewrite controls underestimate the drop ($-0.132$ and $-0.404$). Across six-step chains ($n=50$), repeated polishing keeps pass rates flat ($40$--$46\%$), whereas concept degradation collapses them from $44\%$ to $12\%$.
+
+\textbf{Mitigation factorial ($n=98$, $5$ repeats).} To test whether higher reasoning or explicit style-invariance prompts further reduce presentation sensitivity across stochastic repeats, we evaluated $98$ fixed bidirectional pairs ($54$ originally polished, $44$ rough, rewritten via \emph{Gemini 3.5 Flash} (Low)) five times per configuration on \emph{Gemini 4 Neon} across Low/High thinking and baseline (\emph{v4}) vs.\ style-invariant (\emph{v5}) prompts (Appendix Table~\ref{tab:rate_robustness}). Majority verdicts remained unchanged on $98.0$--$100\%$ of pairs ($0$--$2/98$ flips), with small non-significant signed gaps ($-0.61$ to $-1.84$\,pp; all bootstrap CIs spanning zero). While High thinking improved repeat unanimity ($98.0$--$99.0\%$ vs.\ $96.4$--$96.9\%$), neither High thinking ($-0.82$\,pp $[-2.86, 0.92]$) nor style-invariance instructions ($-0.41$\,pp $[-1.63, 0.82]$) reduced presentation gaps. All four majority flips moved correct-to-incorrect upon polishing (two human-incorrect, two human-correct), suggesting clearer phrasing may expose omissions rather than confer a polish advantage.
+
+\section{Full-Scale Audit, Behavioural Validity, and Cost-Aware Routing}\label{sec:rq3}
+\textbf{Where the live grader disagrees ($N=2{,}089$).} Compared against the meaning-first \emph{Gemini 3.5 Flash} (Med) silver reference, the deployed production grader agrees on $82.7\%$ of responses ($\kappa=0.653$, $362$ disagreements). Stratifying by answer length (Fig.~\ref{fig:err_all}) and question type reveals an asymmetric shift: live production is somewhat lenient on one-to-two-word replies ($6.6\%$ false positives vs.\ $1.6\%$ false negatives) and $11$--$25$-word answers ($10.4\%$ vs.\ $9.3\%$), yet turns much stricter than the meaning-first grader on long explanations ($>60$ words: $12.1\%$ false negatives) and open generation prompts ($15.7\%$ false negatives), as well as German answers ($16.4\%$ false negatives). Among the $194$ answers rejected by production but passed by the silver grader, \emph{Gemini 3.5 Flash} (Med) assigned high partial credit ($\ge 0.75$) to $86.1\%$ ($92/194$ scored $\ge 0.90$), indicating genuine under-crediting of valid detailed explanations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.64\linewidth]{../results/figures/fig_error_breakdown_batch_all.pdf}
+  \caption{Disagreement between stored production verdicts and the meaning-first \emph{Gemini 3.5 Flash} (Med) reference across answer length ($N=2{,}089$). Very brief replies attract lenient false passes, whereas $>60$-word responses suffer strict false negatives.}
+  \label{fig:err_all}
+\end{figure}
+
+\textbf{Do open-answer grades predict next-activity success?} Linking each open answer to the learner's next first-attempt key-scored exercise in the same subsection yields $n=981$ paired observations across $302$ learners ($61.5\%$ base next-try pass rate). Fitting learner-clustered logistic regression adjusted for prior key-scored logit accuracy, log prior item count, next activity modality, and live grader version (Table~\ref{tab:behav_all}), the production grader gives odds ratio $\text{OR}=1.11$ $[0.85, 1.46]$ ($p=0.452$, $\text{AUC}=0.509$). Meaning-first \emph{Gemini 3.5 Flash} (Med) achieves slightly higher separation ($59.0\%$ vs.\ $64.0\%$, $\text{OR}=1.26$ $[0.93, 1.70]$, $p=0.135$), but \emph{all five} graders are non-significant after BH correction ($q_{\text{BH}}=0.482$), confirming that binary verdicts add little predictive power once prior student mastery is controlled for.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Behavioural validity on next key-scored activity ($n=981$, $302$ learners). Cluster-robust logistic regression adjusted for prior accuracy, prior count, modality, and grader version.}
+\label{tab:behav_all}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Grader & Fail$\to$ & Pass$\to$ & OR [95\% CI] & $p_{\text{raw}}$ & $q_{\text{BH}}$ & AUC \\
+\midrule
+Production (live) & 60.6\% & 62.4\% & 1.11 [0.85, 1.46] & .452 & .482 & .509 \\
+\emph{Gemini 2.5 Flash} (def.) & 59.8\% & 63.5\% & 1.17 [0.87, 1.58] & .306 & .482 & .519 \\
+\emph{3.5 Flash} (Med, Cal.) & 59.6\% & 63.8\% & 1.21 [0.89, 1.65] & .227 & .482 & .522 \\
+\emph{3.5 Flash} (Med, Mean.) & 59.0\% & 64.0\% & 1.26 [0.93, 1.70] & .135 & .482 & .526 \\
+\emph{Gemini 4 Neon} (Low) & 60.2\% & 63.0\% & 1.11 [0.83, 1.49] & .482 & .482 & .515 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Failure detection and cost-aware model routing.} Rather than running a frontier model everywhere ($9.6\times$ baseline cost in our relative-pricing table), cheap signals localize mistakes reliably (Appendix Table~\ref{tab:flags_all}): production vs.\ \emph{Gemini 2.5 Flash} (def.) disagreement flags $20.0\%$ of $N=2{,}089$ responses at $63.3\%$ precision and $72.9\%$ recall ($3.65\times$ lift over the $17.3\%$ base disagreement rate). Table~\ref{tab:pareto_summary} compares deployment topologies across both human ground truth ($n=100$) and full-corpus frontier fidelity ($N=2{,}089$):
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{Single-pass \emph{Gemini 3.5 Flash} (Med)} cuts cost by $69\%$ vs.\ \emph{Gemini 4 Neon} (Low; $3.0\times$ vs.\ $9.6\times$) and halves \emph{2.5 Flash}'s latency ($3.03$\,s vs.\ $7.10$\,s), matching frontier human accuracy ($87.0\%$, $\kappa=0.74$) at $90.7\%$ corpus fidelity ($\kappa=0.81$).
+  \item \textbf{Post-answer cascades} boost fidelity cheaply: escalating \emph{2.5}/\emph{3.5 Flash} disagreements ($12.0\%$) reaches $95.1\%$ ($\kappa=0.90$) at $5.15\times$ cost ($-46\%$ compute); escalating borderline \emph{2.5 Flash} margins ($|s-0.5|<0.25$, $26.5\%$) hits $93.9\%$ ($\kappa=0.88$) at $3.54\times$ ($-63\%$).
+  \item \textbf{Upfront complexity triage fails:} asking \emph{2.5 Flash} to flag hard questions before seeing learner answers escalates $64.9\%$ ($7.48$--$7.68\times$) because ambiguity depends on the response.
+\end{itemize}
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.0pt}
+\caption{Cost--fidelity comparison (relative unit cost, \emph{Gemini 2.5 Flash} $=1.0$) vs.\ $n=100$ human majority and $N=2{,}089$ frontier fidelity.}
+\label{tab:pareto_summary}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Strategy & Cost & Esc. & $n=100$ $\kappa$ (Acc) & $N=2{,}089$ Fid. ($\kappa$) \\
+\midrule
+Production (live) & 1.00 & 0\% & 0.72 (86.0\%) & 80.5\% (0.61) \\
+\emph{2.5 Flash} (def.) & 1.00 & 0\% & 0.68 (84.0\%) & 87.6\% (0.75) \\
+\emph{2.5} margin $<.25$ & 3.50--3.54 & 26\% & 0.70 (85.0\%) & 93.9\% (0.88) \\
+\textbf{\emph{3.5 Flash} (Med)} & \textbf{3.00} & \textbf{0\%} & \textbf{0.74 (87.0\%)} & 90.7\% (0.81) \\
+Cheap 3-vote maj. & 5.00 & 0\% & 0.74 (87.0\%) & 90.1\% (0.80) \\
+Disagree$\to$\emph{4 Neon} (Low) & 4.86--5.15 & 9--12\% & 0.72 (86.0\%) & 95.1\% (0.90) \\
+Upfront \emph{2.5} triage & 7.49--7.68 & 62--65\% & 0.72 (86.0\%) & 97.3\% (0.95) \\
+\emph{4 Neon} (Low) & 9.60 & 0\% & 0.74 (87.0\%) & 100.0\% (1.00) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Recommendations and Limitations}
+\textbf{For Schol\'e's live platform:} (1)~adopt the meaning-first prompt accepting concise equivalents and ignoring spelling to cut false rejections on long explanations and open-generation items; (2)~deploy \emph{Gemini 3.5 Flash} (Med; $3.0$\,s, $0$ timeouts) and escalate only borderline margins ($|s-0.5|<0.25$) or disagreements to \emph{Gemini 4 Neon} (Low) rather than (High)/(XHigh) or multi-agent loops; and (3)~filter non-attempts deterministically before calling any LLM.
+
+\textbf{For researchers:} pair label-free model panels with human Dawid--Skene checks, control behavioural tests via BH FDR, and isolate presentation effects using causal double-rewrites rather than observational correlations.
+
+\textbf{Limitations.} Human labels span $n=100$ items ($88\%$ English, wide non-English CIs) and contain rater noise ($36/100$ splits, latent specificity $0.714$--$0.797$), so majority consensus may understate strong models. Cost weights use static API ratios, and label-free EM estimates remain upper-bounded by shared pretraining.
+
+\clearpage
+\section*{Ethical Risks}
+A central ethical concern in LLM-based educational grading is whether learners' conceptual understanding is assessed consistently regardless of how they express their knowledge. Even on multilingual platforms, automated graders may be influenced by writing style, grammar, answer length, or phrasing differences~\cite{williamson2012automated,bavaresco2025llms}. In an adaptive tutoring platform like Schol\'e/Ariadne, the primary risk is \textbf{unfair false-negative rejection} of valid student answers, particularly detailed explanations ($>60$ words: $12.1\%$ false negatives), open-generation items ($15.7\%$), German answers ($16.4\%$), and concise paraphrases. While a single discrepancy is minor in formative practice, recurring rejections systematically depress mastery estimates, trigger unnecessary remediation, skew analytics, and erode motivation, turning severe if extended to summative assessment. Given $17.3\%$ full-corpus divergence from our meaning-first proxy ($86.1\%$ of live rejections scoring $\ge 0.75$), occurrence is frequent. We evaluated this risk using $n=100$ three-rater labels, Dawid--Skene latent modeling~\cite{dawid1979maximum}, stratified error analysis, deterministic perturbations, and causal double-rewriting~\cite{reber2025rate}. Meaning-first prompting cut strict false negatives from $42$--$46$ to $11/100$ with near-zero polish bias ($\text{ATE}=+0.004$), and uncertainty flags isolate borderline answers for review. Remaining barriers include our $88\%$ English human sample and the lack of live learner-facing A/B deployment.
+
+\section*{Data Handling and Confidentiality}
+All learner responses and interaction logs remain strictly confidential under a non-disclosure agreement (NDA) and were de-identified prior to receipt. Because no names, account identifiers, or session linkage keys exist in our workspace, tracing any response back to an individual student or constructing personal profiles is impossible. Raw learner text, model rationales, and API credentials stay strictly outside Git version control, and live grading calls were sent exclusively to the project's institutional cloud endpoint.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\clearpage
+\appendices
+
+\section{Glossary, Calibration, Full-Scale Tables, and Reproducibility}
+
+\subsection{List of Abbreviations}
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Definitions of abbreviations used throughout this report.}
+\label{tab:abbrev}
+\begin{tabular}{ll}
+\toprule
+Abbrev. & Full Term \\
+\midrule
+ATE / ATT / ATU & Average Treatment Effect (overall / treated / untreated) \\
+BH & Benjamini--Hochberg (multiple-testing procedure) \\
+CI & Confidence Interval (95\% bootstrap or Wilson) \\
+ECE & Expected Calibration Error \\
+EM & Expectation--Maximization (Dawid--Skene algorithm) \\
+FDR & False Discovery Rate \\
+FP / FN & False Positive (lenient) / False Negative (strict) \\
+LLM & Large Language Model \\
+NDA & Non-Disclosure Agreement \\
+OR & Odds Ratio (cluster-robust logistic regression) \\
+RATE & Rewriting-Based Average Treatment Effect~\cite{reber2025rate} \\
+ROC / ROC-AUC & Receiver Operating Characteristic / Area Under Curve \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Score Calibration, Latency, and Multi-Agent Diagnostics}
+Table~\ref{tab:lat_summary} reports completion reliability and latencies across single-pass thinking tiers and the original multi-agent runs, before verdict backfills ($n=100$ benchmark plus $50$-item/dev and $2{,}089$-item full-corpus checks), while Fig.~\ref{fig:cal_100} shows continuous partial-credit score calibration on the $n=100$ benchmark ($0.928$--$0.946$ $\text{ROC-AUC}$). Raising thinking to (XHigh) caused $8$--$14\%$ API failures and $>180$\,s $p95$ tail latency, whereas independent and reviewed multi-agent chains incurred $1$--$12\%$ failures and $35.7$--$105.5$\,s mean latency while underperforming single-pass \emph{Gemini 3.5 Flash} (Med; $77.8$--$81.8\%$ vs.\ $87.0\%$).
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\caption{Multi-agent review and parallel grading against $n=100$ human consensus, reported as percentages except for soft-label Brier score ($q=t/3$). Valid = completed over attempted items; Majority, Unanimous, and Split agreement are computed among valid items. All runs start with \emph{Gemini 4 Neon} (High); C = \emph{Gemini 4 Carbon} (Med), H = \emph{Gemini 4 Hydrogen} (High) as second grader.}
+\label{tab:multi_agent_comparison}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Run & Valid & Majority & Unanim. & Split & Brier \\
+\midrule
+\input{../results/tables/multi_agent_comparison.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Measured latency and completion failures across architectures. For multi-agent runs, the setting lists the first/second-stage models.}
+\label{tab:lat_summary}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Architecture & Setting & $N$ & Fail & Mean & p95 \\
+\midrule
+\emph{Gemini 2.5 Flash} & Meaning-first (def.) & 2,089 & 0 & 7.10\,s & 15.56\,s \\
+\emph{Gemini 3.5 Flash} & Meaning-first (Med) & 2,089 & 0 & 3.03\,s & 4.94\,s \\
+\emph{Gemini 3.5 Flash} & Calibrated (Med) & 2,089 & 0 & 3.39\,s & 5.20\,s \\
+\emph{Gemini 4 Neon} & Meaning-first (Low) & 2,089 & 0 & 8.12\,s & 18.64\,s \\
+\emph{Gemini 4 Neon} & Meaning-first (High) & 250 & 0 & 12.06\,s & 23.96\,s \\
+\emph{Gemini 4 Neon} & Meaning-first (XHigh) & 50 & 7 & 53.62\,s & 183.91\,s \\
+Multi-agent reviewed & \emph{4 Neon}/\emph{Carbon} (Med) & 100 & 1 & 35.72\,s & 64.73\,s \\
+Multi-agent (no ref) & \emph{4 Neon}/\emph{Carbon} (Med) & 100 & 11 & 91.01\,s & 451.62\,s \\
+Multi-agent (opt.\ ref) & \emph{4 Neon}/\emph{Carbon} (Med) & 100 & 12 & 105.48\,s & 447.94\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{../results/figures/fig_calibration_batch100.pdf}
+  \caption{Continuous partial-credit alignment against three-rater human consensus counts (left) and reliability curves (right) on the $n=100$ benchmark (\emph{Gemini 3.5 Flash} (Med) $\rho=0.835$, $\text{ECE}=0.045$; \emph{Gemini 4 Neon} (Low) $\rho=0.847$, $\text{ECE}=0.083$).}
+  \label{fig:cal_100}
+\end{figure*}
+
+\subsection{Full-Scale Dawid--Skene, Failure Flags, and Counterfactual Tables}
+Tables~\ref{tab:ds_all}--\ref{tab:rate_robustness} give the complete numerical estimates supporting Sections~\ref{sec:rq0}, \ref{sec:rq2}, and \ref{sec:rq3}.
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\caption{Full-corpus Dawid--Skene latent EM sensitivity and specificity ($N=2{,}089$; Jeffreys $0.5$ smoothing, $400$ bootstraps; prevalence $0.494$ $[0.47, 0.52]$, or $0.500$ $[0.47, 0.52]$ without \emph{Gemini 2.5 Flash}).}
+\label{tab:ds_all}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Panel & Grader & Raw Pass & Sens [95\% CI] & Spec [95\% CI] \\
+\midrule
+All 4 & Production (live) & 49.8\% & .841 [.81, .86] & .837 [.81, .86] \\
+All 4 & \emph{Gemini 2.5 Flash} (def.) & 47.4\% & .891 [.87, .91] & .934 [.92, .95] \\
+All 4 & \emph{Gemini 3.5 Flash} (Med) & 51.1\% & .974 [.96, .99] & .942 [.93, .96] \\
+All 4 & \emph{Gemini 4 Neon} (Low) & 48.3\% & .929 [.91, .95] & .952 [.94, .97] \\
+\midrule
+No 2.5 & Production (live) & 49.8\% & .848 [.82, .87] & .851 [.83, .87] \\
+No 2.5 & \emph{Gemini 3.5 Flash} (Med) & 51.1\% & .977 [.96, .99] & .955 [.94, .97] \\
+No 2.5 & \emph{Gemini 4 Neon} (Low) & 48.3\% & .920 [.90, .94] & .952 [.93, .97] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\caption{Detectable signals flagging live production disagreements vs.\ meaning-first \emph{Gemini 3.5 Flash} (Med; $N=2{,}089$, base rate $17.3\%$).}
+\label{tab:flags_all}
+\begin{tabular}{lrrrrrr}
+\toprule
+Flag Signal & Flag \% & Prec & Rec & F1 & Lift & AUC \\
+\midrule
+Prod $\neq$ \emph{2.5 Flash} & 20.0\% & 63.3\% & 72.9\% & .68 & 3.65$\times$ & -- \\
+Margin \emph{2.5} ($|s-.5|<.15$) & 15.1\% & 34.8\% & 30.4\% & .32 & 2.01$\times$ & .722 \\
+Margin \emph{2.5} ($|s-.5|<.25$) & 26.5\% & 32.0\% & 48.9\% & .39 & 1.85$\times$ & .722 \\
+Margin \emph{3.5} ($|s-.5|<.15$) & 10.5\% & 42.3\% & 25.7\% & .32 & 2.44$\times$ & -- \\
+Margin \emph{3.5} ($|s-.5|<.25$) & 23.8\% & 34.2\% & 47.0\% & .40 & 1.97$\times$ & -- \\
+Margin \emph{4 Neon} ($|s-.5|<.25$) & 29.2\% & 31.9\% & 53.9\% & .40 & 1.84$\times$ & .727 \\
+Explain \& 11--25 words & 22.1\% & 19.7\% & 25.1\% & .22 & 1.14$\times$ & -- \\
+Non-attempt or \emph{2.5} fail & 52.7\% & 18.0\% & 54.7\% & .27 & 1.04$\times$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Counterfactual surface perturbations and RATE estimators ($n=250$, meaning-first prompt).}
+\label{tab:pert_rate}
+\begin{tabular}{llcc}
+\toprule
+Condition & Estimator / Metric & \emph{3.5 Flash} (Med) & \emph{4 Neon} (Low) \\
+\midrule
+UK/US spelling & Flip \% ($\Delta$pass) & 3.6\% (+0.4) & 2.8\% (-0.4) \\
+Low typos & Flip \% ($\Delta$pass) & 2.8\% (+1.2) & 2.8\% (+0.4) \\
+High typos & Flip \% ($\Delta$pass) & 4.0\% (+0.0) & 1.6\% (+0.0) \\
+Lowercase, no punct. & Flip \% ($\Delta$pass) & 3.2\% (+0.0) & 2.4\% (+0.0) \\
+Grammar noise & Flip \% ($\Delta$pass) & 3.2\% (-0.8) & 2.0\% (-0.4) \\
+\midrule
+RATE polish & Naive / Single-rewrite & +.426 / +.012 & +.330 / -.004 \\
+RATE polish & RATE ATE [95\% CI] & +.004 [-.03, .04] & +.004 [-.02, .03] \\
+RATE verbosity & Naive / Single-rewrite & +.426 / -.008 & +.330 / -.016 \\
+RATE verbosity & RATE ATE [95\% CI] & -.004 [-.04, .03] & +.004 [-.03, .04] \\
+RATE contradiction & Single-rw / RATE ATE & -0.132 / -0.456 & -0.404 / -0.716 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\caption{Presentation sensitivity and repeat consistency across $n=98$ fixed bidirectional rewrite pairs on \emph{Gemini 4 Neon} ($5$ repeats each; polished minus rough gaps).}
+\label{tab:rate_robustness}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Baseline (v4)} & \multicolumn{2}{c}{Style-invariant (v5)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Metric & Low & High & Low & High \\
+\midrule
+Signed acc.\ gap (pp) & $-0.61$ & $-1.22$ & $-0.82$ & $-1.84$ \\
+Signed score gap & $-0.0046$ & $+0.0003$ & $-0.0031$ & $-0.0086$ \\
+\midrule
+Abs.\ acc.\ gap (pp) & 1.02 & 1.63 & 1.22 & 1.84 \\
+Changed acc.\ ($n$) & 4 & 4 & 4 & 3 \\
+Majority flips ($n$) & 0 & 1 & 1 & 2 \\
+Abs.\ score gap & 0.0206 & 0.0191 & 0.0166 & 0.0211 \\
+\midrule
+Unanimity (\%) & 96.94 & 97.96 & 96.43 & 98.98 \\
+Repeat disagr.\ (\%) & 1.33 & 1.12 & 1.43 & 0.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Negative Results and Resolved Methodological Pitfalls}
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{Initial seed mismatch:} An early second-round manual file sampled with seed $42$ disagreed near chance against teammate labels drawn with seed $13$; caught via item-text validation, purged, and cleanly re-labeled under seed $13$.
+  \item \textbf{Cache collision on resume:} Re-running resume mode after replacing item samples initially hit stale cached responses indexed only by item ID; patched in the runner by enforcing CSV hash matching.
+  \item \textbf{Over-tuned and rigid rubrics:} Hand-engineered calibration failed to beat the simpler untuned meaning-first baseline ($86.0\%$ vs.\ $87.0\%$), while strict/standard rubrics collapsed ($\kappa=0.13$--$0.44$).
+  \item \textbf{Multi-agent and (XHigh) thinking failures:} Complex multi-agent review ($35.7$--$105.5$\,s, up to $12\%$ dropouts) and (XHigh) thinking ($8$--$14\%$ timeouts) substantially increased latency while hurting benchmark agreement.
+\end{itemize}
+
+\subsection{Offline Reproducibility Cookbook}
+All tables, unit tests ($16/16$ passing), and publication figures regenerate deterministically without API calls (running all $28$ offline scripts, including the multi-agent and mitigation analyses) using Python $\ge 3.10$, \texttt{numpy}, \texttt{pandas}, \texttt{matplotlib}, \texttt{tabulate}, and \texttt{pytest} (installed via \texttt{uv sync} or \texttt{pip}):
+{\scriptsize
+\begin{verbatim}
+uv sync && uv run pytest -v
+uv run python scripts/reproduce_all.py
+\end{verbatim}
+}
+
+\subsection{AI Usage}
+We used large language models (including ChatGPT, Claude, and Gemini) to assist with implementing experimental scripts, statistical helper utilities, \LaTeX{} typesetting, and improving the clarity and readability of this report, in addition to evaluating Gemini models as the graders under audit. The execution pipeline and numerical results were validated through automated unit tests ($16/16$ passing) and terminal output checks. The research questions, manual ground-truth ratings, methodological choices, and interpretation of the results were developed and critically assessed by the authors, who take full responsibility for the final code and report.
+
+\end{document}

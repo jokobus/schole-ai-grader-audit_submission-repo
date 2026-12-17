@@ -1,0 +1,20 @@
+{
+  "_note": "Relative unit cost weights per graded item for Pareto analysis (baseline unit = gemini-2.5-flash = 1.0). Update with exact Vertex billing rates once measured.",
+  "models": {
+    "production": {"relative_cost": 1.0, "est_usd_per_1k": 0.40},
+    "gemini-2.5-flash": {"relative_cost": 1.0, "est_usd_per_1k": 0.40},
+    "gemini-3.5-flash": {"relative_cost": 2.0, "est_usd_per_1k": 0.80},
+    "gemini-4-neon": {"relative_cost": 8.0, "est_usd_per_1k": 3.20},
+    "claude-haiku-4-5": {"relative_cost": 3.0, "est_usd_per_1k": 1.20},
+    "gpt-5-nano": {"relative_cost": 1.2, "est_usd_per_1k": 0.48},
+    "n2_consensus": {"relative_cost": 10.0, "est_usd_per_1k": 4.00}
+  },
+  "thinking_multiplier": {
+    "null": 1.0,
+    "MINIMAL": 1.0,
+    "LOW": 1.2,
+    "MEDIUM": 1.5,
+    "HIGH": 2.0,
+    "XHIGH": 3.0
+  }
+}

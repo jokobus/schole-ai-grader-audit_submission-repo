@@ -1,0 +1,4 @@
+{scenario_line}Question: {question_text}
+
+Learner Answer:
+{user_answer}

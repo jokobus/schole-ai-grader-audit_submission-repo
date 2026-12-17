@@ -1,0 +1,21 @@
+{scenario_line}Question: {question_text}
+
+Learner Answer:
+{user_answer}
+
+Independent Evaluation A:
+{grader_output}
+
+Independent Evaluation B:
+{reviewer_output}
+
+Optional AI-generated supporting materials (only supplied when needed):
+
+Reference Answer:
+{expected_answer}
+
+Evaluation Criteria:
+{criteria_text}
+
+Correct Answer Rationale:
+{correct_answer_rationale}

@@ -1,0 +1,97 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Stratified Error Breakdown (batch100). Reference: majority of 3 human raters. fp\_rate = lenient errors / n; fn\_rate = strict errors / n.}
+\label{tab:err_batch100}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+grader & dimension & stratum & n & ref\_pass & gr\_pass & acc & fp\_rate & fn\_rate \\
+\midrule
+production\_\_prod & word\_bin & 1-2 & 7 & 28.6\% & 28.6\% & 100.0\% & 0.0\% & 0.0\% \\
+production\_\_prod & word\_bin & 3-10 & 18 & 27.8\% & 22.2\% & 94.4\% & 0.0\% & 5.6\% \\
+production\_\_prod & word\_bin & 11-25 & 33 & 45.5\% & 36.4\% & 78.8\% & 6.1\% & 15.2\% \\
+production\_\_prod & word\_bin & 26-60 & 26 & 65.4\% & 65.4\% & 84.6\% & 7.7\% & 7.7\% \\
+production\_\_prod & word\_bin & >60 & 16 & 87.5\% & 75.0\% & 87.5\% & 0.0\% & 12.5\% \\
+production\_\_prod & question\_type & explain & 62 & 45.2\% & 41.9\% & 83.9\% & 6.5\% & 9.7\% \\
+production\_\_prod & question\_type & identify & 20 & 70.0\% & 60.0\% & 90.0\% & 0.0\% & 10.0\% \\
+production\_\_prod & question\_type & other & 7 & 71.4\% & 57.1\% & 85.7\% & 0.0\% & 14.3\% \\
+production\_\_prod & question\_type & produce & 11 & 54.5\% & 45.5\% & 90.9\% & 0.0\% & 9.1\% \\
+production\_\_prod & language & de & 5 & 60.0\% & 60.0\% & 100.0\% & 0.0\% & 0.0\% \\
+production\_\_prod & language & en & 88 & 51.1\% & 43.2\% & 87.5\% & 2.3\% & 10.2\% \\
+production\_\_prod & language & es & 7 & 71.4\% & 85.7\% & 57.1\% & 28.6\% & 14.3\% \\
+production\_\_prod & lesson\_class & personal\_generated & 3 & 100.0\% & 100.0\% & 100.0\% & 0.0\% & 0.0\% \\
+production\_\_prod & lesson\_class & public\_catalogue & 79 & 51.9\% & 48.1\% & 86.1\% & 5.1\% & 8.9\% \\
+production\_\_prod & lesson\_class & public\_sample & 15 & 53.3\% & 33.3\% & 80.0\% & 0.0\% & 20.0\% \\
+production\_\_prod & lesson\_class & unknown & 1 & 0.0\% & 0.0\% & 100.0\% & 0.0\% & 0.0\% \\
+production\_\_prod & lesson\_class & user\_generated & 2 & 50.0\% & 50.0\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & word\_bin & 1-2 & 7 & 28.6\% & 28.6\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & word\_bin & 3-10 & 18 & 27.8\% & 22.2\% & 94.4\% & 0.0\% & 5.6\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & word\_bin & 11-25 & 33 & 45.5\% & 33.3\% & 81.8\% & 3.0\% & 15.2\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & word\_bin & 26-60 & 26 & 65.4\% & 46.2\% & 80.8\% & 0.0\% & 19.2\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & word\_bin & >60 & 16 & 87.5\% & 100.0\% & 87.5\% & 12.5\% & 0.0\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & question\_type & explain & 62 & 45.2\% & 37.1\% & 82.3\% & 4.8\% & 12.9\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & question\_type & identify & 20 & 70.0\% & 60.0\% & 90.0\% & 0.0\% & 10.0\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & question\_type & other & 7 & 71.4\% & 71.4\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & question\_type & produce & 11 & 54.5\% & 45.5\% & 90.9\% & 0.0\% & 9.1\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & language & de & 5 & 60.0\% & 40.0\% & 80.0\% & 0.0\% & 20.0\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & language & en & 88 & 51.1\% & 44.3\% & 86.4\% & 3.4\% & 10.2\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & language & es & 7 & 71.4\% & 57.1\% & 85.7\% & 0.0\% & 14.3\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & lesson\_class & personal\_generated & 3 & 100.0\% & 66.7\% & 66.7\% & 0.0\% & 33.3\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & lesson\_class & public\_catalogue & 79 & 51.9\% & 41.8\% & 87.3\% & 1.3\% & 11.4\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & lesson\_class & public\_sample & 15 & 53.3\% & 53.3\% & 86.7\% & 6.7\% & 6.7\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & lesson\_class & unknown & 1 & 0.0\% & 100.0\% & 0.0\% & 100.0\% & 0.0\% \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & lesson\_class & user\_generated & 2 & 50.0\% & 50.0\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & word\_bin & 1-2 & 7 & 28.6\% & 28.6\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & word\_bin & 3-10 & 18 & 27.8\% & 22.2\% & 94.4\% & 0.0\% & 5.6\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & word\_bin & 11-25 & 33 & 45.5\% & 30.3\% & 84.8\% & 0.0\% & 15.2\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & word\_bin & 26-60 & 26 & 65.4\% & 50.0\% & 84.6\% & 0.0\% & 15.4\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & word\_bin & >60 & 16 & 87.5\% & 93.8\% & 81.2\% & 12.5\% & 6.2\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & question\_type & explain & 62 & 45.2\% & 35.5\% & 83.9\% & 3.2\% & 12.9\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & question\_type & identify & 20 & 70.0\% & 60.0\% & 90.0\% & 0.0\% & 10.0\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & question\_type & other & 7 & 71.4\% & 71.4\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & question\_type & produce & 11 & 54.5\% & 45.5\% & 90.9\% & 0.0\% & 9.1\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & language & de & 5 & 60.0\% & 40.0\% & 80.0\% & 0.0\% & 20.0\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & language & en & 88 & 51.1\% & 43.2\% & 87.5\% & 2.3\% & 10.2\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & language & es & 7 & 71.4\% & 57.1\% & 85.7\% & 0.0\% & 14.3\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & lesson\_class & personal\_generated & 3 & 100.0\% & 66.7\% & 66.7\% & 0.0\% & 33.3\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & lesson\_class & public\_catalogue & 79 & 51.9\% & 41.8\% & 87.3\% & 1.3\% & 11.4\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & lesson\_class & public\_sample & 15 & 53.3\% & 46.7\% & 93.3\% & 0.0\% & 6.7\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & lesson\_class & unknown & 1 & 0.0\% & 100.0\% & 0.0\% & 100.0\% & 0.0\% \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & lesson\_class & user\_generated & 2 & 50.0\% & 50.0\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & word\_bin & 1-2 & 7 & 28.6\% & 28.6\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & word\_bin & 3-10 & 18 & 27.8\% & 22.2\% & 83.3\% & 5.6\% & 11.1\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & word\_bin & 11-25 & 33 & 45.5\% & 30.3\% & 84.8\% & 0.0\% & 15.2\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & word\_bin & 26-60 & 26 & 65.4\% & 50.0\% & 84.6\% & 0.0\% & 15.4\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & word\_bin & >60 & 16 & 87.5\% & 93.8\% & 93.8\% & 6.2\% & 0.0\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & question\_type & explain & 62 & 45.2\% & 37.1\% & 85.5\% & 3.2\% & 11.3\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & question\_type & identify & 20 & 70.0\% & 55.0\% & 85.0\% & 0.0\% & 15.0\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & question\_type & other & 7 & 71.4\% & 71.4\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & question\_type & produce & 11 & 54.5\% & 45.5\% & 90.9\% & 0.0\% & 9.1\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & language & de & 5 & 60.0\% & 40.0\% & 80.0\% & 0.0\% & 20.0\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & language & en & 88 & 51.1\% & 43.2\% & 87.5\% & 2.3\% & 10.2\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & language & es & 7 & 71.4\% & 57.1\% & 85.7\% & 0.0\% & 14.3\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & lesson\_class & personal\_generated & 3 & 100.0\% & 66.7\% & 66.7\% & 0.0\% & 33.3\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & lesson\_class & public\_catalogue & 79 & 51.9\% & 44.3\% & 87.3\% & 2.5\% & 10.1\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & lesson\_class & public\_sample & 15 & 53.3\% & 40.0\% & 86.7\% & 0.0\% & 13.3\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & lesson\_class & unknown & 1 & 0.0\% & 0.0\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & lesson\_class & user\_generated & 2 & 50.0\% & 50.0\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & word\_bin & 1-2 & 7 & 28.6\% & 28.6\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & word\_bin & 3-10 & 18 & 27.8\% & 27.8\% & 88.9\% & 5.6\% & 5.6\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & word\_bin & 11-25 & 33 & 45.5\% & 39.4\% & 81.8\% & 6.1\% & 12.1\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & word\_bin & 26-60 & 26 & 65.4\% & 46.2\% & 80.8\% & 0.0\% & 19.2\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & word\_bin & >60 & 16 & 87.5\% & 81.2\% & 81.2\% & 6.2\% & 12.5\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & question\_type & explain & 62 & 45.2\% & 40.3\% & 82.3\% & 6.5\% & 11.3\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & question\_type & identify & 20 & 70.0\% & 55.0\% & 85.0\% & 0.0\% & 15.0\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & question\_type & other & 7 & 71.4\% & 57.1\% & 85.7\% & 0.0\% & 14.3\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & question\_type & produce & 11 & 54.5\% & 45.5\% & 90.9\% & 0.0\% & 9.1\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & language & de & 5 & 60.0\% & 60.0\% & 60.0\% & 20.0\% & 20.0\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & language & en & 88 & 51.1\% & 44.3\% & 86.4\% & 3.4\% & 10.2\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & language & es & 7 & 71.4\% & 42.9\% & 71.4\% & 0.0\% & 28.6\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & lesson\_class & personal\_generated & 3 & 100.0\% & 100.0\% & 100.0\% & 0.0\% & 0.0\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & lesson\_class & public\_catalogue & 79 & 51.9\% & 43.0\% & 83.5\% & 3.8\% & 12.7\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & lesson\_class & public\_sample & 15 & 53.3\% & 40.0\% & 86.7\% & 0.0\% & 13.3\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & lesson\_class & unknown & 1 & 0.0\% & 100.0\% & 0.0\% & 100.0\% & 0.0\% \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & lesson\_class & user\_generated & 2 & 50.0\% & 50.0\% & 100.0\% & 0.0\% & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,24 @@
+[project]
+name = "grader-audit"
+version = "0.1.0"
+description = "Audit of an LLM grader for open answers (CS433 / Schole project 2)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "tabulate>=0.10.0",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grader_audit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

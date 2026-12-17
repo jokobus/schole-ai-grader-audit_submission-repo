@@ -1,0 +1,21 @@
+{scenario_line}Question: {question_text}
+
+Learner Answer:
+{user_answer}
+
+Optional AI-generated supporting materials:
+
+Reference Answer:
+{expected_answer}
+
+Evaluation Criteria:
+{criteria_text}
+
+Correct Answer Rationale:
+{correct_answer_rationale}
+
+Original Evaluation:
+{grader_output}
+
+Reviewer Assessment:
+{reviewer_output}

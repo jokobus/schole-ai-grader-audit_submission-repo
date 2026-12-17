@@ -1,0 +1,21 @@
+You are an assessment complexity classifier for short open-ended learner questions.
+Classify what the question itself demands BEFORE looking at how well the student answered.
+
+ITEM
+{scenario_line}Question: {question_text}
+Reference answer: {expected_answer}
+Evaluation criteria:
+{criteria_text}
+
+DEFINITIONS
+- complexity:
+  - "recall": factual definition, listing, naming, or single-step identification
+  - "conceptual": explaining a mechanism, why/how something works, cause-effect, or comparing tradeoffs
+  - "produce": designing, drafting, writing an example/prompt, or applying a method to a scenario
+- difficulty:
+  - "easy": clear binary/single-point check; unlikely to need deep reasoning to grade fairly
+  - "medium": partial credit or paraphrasing nuances likely
+  - "hard": subtle reasoning, multi-part mechanism, or open-ended edge cases where a weak grader may misjudge
+
+Return ONLY raw JSON (no markdown fences):
+{{"complexity": "recall"|"conceptual"|"produce", "difficulty": "easy"|"medium"|"hard", "confidence": <float 0.0 to 1.0>, "reason": "<at most 15 words>"}}

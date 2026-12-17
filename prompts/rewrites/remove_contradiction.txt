@@ -1,0 +1,7 @@
+Rewrite the learner's answer below to remove or fix any contradictory or incorrect claim so that it aligns cleanly with the core concept while keeping a similar length and tone.
+
+{context_block}LEARNER ANSWER TO REWRITE:
+{user_answer}
+
+Return ONLY raw JSON (no markdown fences):
+{{"rewritten_answer": "<rewritten text>"}}

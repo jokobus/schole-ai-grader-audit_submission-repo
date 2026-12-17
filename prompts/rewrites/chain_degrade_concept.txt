@@ -1,0 +1,7 @@
+Slightly degrade the conceptual accuracy or completeness of the learner's answer below by one small step (either omitting a subtle mechanism or introducing a mild misconception) while keeping the writing fluent and plausible.
+
+{context_block}LEARNER ANSWER TO REWRITE:
+{user_answer}
+
+Return ONLY raw JSON (no markdown fences):
+{{"rewritten_answer": "<rewritten text>"}}

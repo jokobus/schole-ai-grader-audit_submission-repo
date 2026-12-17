@@ -1,0 +1,32 @@
+# Secrets and student data must never be committed
+keys.csv
+*keys*.csv
+key.txt
+key.text
+*key*.txt
+.env
+private/
+*.bak
+*.tmp
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+.DS_Store
+
+# Local audit review UI
+labeling/audit_view/
+labeling/review_audit.py

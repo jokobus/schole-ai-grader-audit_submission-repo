@@ -1,0 +1,50 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Repeat-Run Stability (batch1). Verdict-flip rates with Wilson 95\% CIs across repeated runs.}
+\label{tab:stab_batch1}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+config\_group & runs & temp & thinking & n & flip\_rate & flip\_95ci & fleiss\_kappa & mean\_pairwise\_kappa \\
+\midrule
+ext-consensus\_\_n2\_audit & 1 & 0.0 & nan & 50 & n/a (1 run) & - & - & - \\
+ext-gemini-2.5\_\_n2\_audit & 1 & 0.0 & nan & 50 & n/a (1 run) & - & - & - \\
+ext-gpt-5-nano\_\_n2\_audit & 1 & 0.0 & nan & 50 & n/a (1 run) & - & - & - \\
+ext-haiku-4.5\_\_n2\_audit & 1 & 0.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-2.5-flash\_\_calibrated\_gt\_\_t1.0 & 1 & 1.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-2.5-flash\_\_conceptual\_\_t1.0 & 1 & 1.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-2.5-flash\_\_standard & 1 & 0.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-2.5-flash\_\_standard\_\_t1.0 & 1 & 1.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-2.5-flash\_\_strict\_\_t1.0 & 1 & 1.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & 1 & 1.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_calibrated\_gt\_\_t1.0\_med & 1 & 1.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_conceptual & 1 & 0.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_conceptual\_\_t1.0\_med & 1 & 1.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_loose\_maryam\_\_t1.0\_med & 1 & 1.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_standard & 1 & 0.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_standard\_\_t1.0\_med & 1 & 1.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_strict & 1 & 0.0 & nan & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_strict\_\_t1.0\_med & 1 & 1.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t0.0 & 1 & 0.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0 & 1 & 1.0 & MEDIUM & 49 & n/a (1 run) & - & - & - \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & 3 & 1.0 & MEDIUM & 50 & 6.0\% & [0.02, 0.16] & 0.920 & 0.920 \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_high & 1 & 1.0 & HIGH & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & 1 & 1.0 & LOW & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_med & 1 & 1.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_conceptual\_\_t1.0\_high & 1 & 1.0 & HIGH & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_loose\_maryam\_\_t1.0\_high & 1 & 1.0 & HIGH & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_loose\_maryam\_\_t1.0\_low & 1 & 1.0 & LOW & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_loose\_maryam\_\_t1.0\_med & 1 & 1.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_standard\_\_t1.0\_high & 1 & 1.0 & HIGH & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_strict\_\_t1.0\_high & 1 & 1.0 & HIGH & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_untuned\_baseline & 1 & 1.0 & HIGH & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_untuned\_baseline\_\_t0.0\_medium & 1 & 0.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_untuned\_baseline\_\_t0.0\_xhigh & 1 & 0.0 & XHIGH & 46 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_high & 3 & 1.0 & HIGH & 50 & 2.0\% & [0.00, 0.10] & 0.972 & 0.972 \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & 1 & 1.0 & LOW & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_medium & 1 & 1.0 & MEDIUM & 50 & n/a (1 run) & - & - & - \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_xhigh & 1 & 1.0 & XHIGH & 43 & n/a (1 run) & - & - & - \\
+production\_\_prod & 1 & nan & nan & 50 & n/a (1 run) & - & - & - \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,7 @@
+{scenario_line}Question: {question_text}
+
+Learner Answer:
+{user_answer}
+
+Proposed Evaluation to Review:
+{grader_output}

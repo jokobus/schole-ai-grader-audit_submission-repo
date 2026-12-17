@@ -1,0 +1,23 @@
+{
+  "batch": "batch2",
+  "model": "gemini-3.5-flash",
+  "prompt": "calibrated_gt",
+  "run": 1,
+  "run_name": "gemini-3.5-flash__calibrated_gt__t1.0_med__run1",
+  "temperature": 1.0,
+  "thinking_level": "MEDIUM",
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 18,
+  "timeout": 120,
+  "prompt_sha256": "59e83ef6501befcb",
+  "executed_at": "2026-12-16T15:46:40+00:00",
+  "n_items": 250,
+  "n_failed": 0,
+  "mean_latency_s": 3.26,
+  "p95_latency_s": 5.34,
+  "legacy_import": false,
+  "notes": "Held-out silver candidate on batch2 (seed=13)"
+}

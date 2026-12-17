@@ -1,0 +1,52 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Cost-Accuracy Routing Pareto (batch2). Strong target: gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low\_\_run1. Relative costs from configs/model\_costs.json.}
+\label{tab:pareto_batch2}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+strategy & type & n & esc\_rate & rel\_cost & accuracy & kappa & kappa\_95ci & FP & FN \\
+\midrule
+production\_\_prod & single & 50 & 0.0\% & 1.0 & 86.0\% & 0.72 & [0.51, 0.88] & 2 & 5 \\
+gemini-2.5-flash\_\_untuned\_baseline\_\_t1.0 & single & 50 & 0.0\% & 1.0 & 84.0\% & 0.68 & [0.49, 0.88] & 1 & 7 \\
+gemini-2.5-flash\_\_calibrated\_gt\_\_t1.0 & single & 50 & 0.0\% & 1.0 & 82.0\% & 0.65 & [0.45, 0.84] & 1 & 8 \\
+gemini-2.5-flash\_\_conceptual\_\_t1.0 & single & 50 & 0.0\% & 1.0 & 74.0\% & 0.50 & [0.31, 0.72] & 0 & 13 \\
+gemini-2.5-flash\_\_standard\_\_t1.0 & single & 50 & 0.0\% & 1.0 & 64.0\% & 0.33 & [0.16, 0.53] & 0 & 18 \\
+gemini-2.5-flash\_\_strict\_\_t1.0 & single & 50 & 0.0\% & 1.0 & 50.0\% & 0.10 & [0.00, 0.23] & 0 & 25 \\
+margin(gemini-2.5-flash(untu),t=0.15) & margin\_cascade & 50 & 15.2\% & 2.46 & 82.0\% & 0.64 & [0.42, 0.84] & 2 & 7 \\
+gemini-3.5-flash\_\_calibrated\_gt\_\_t1.0\_med & single & 50 & 0.0\% & 3.0 & 86.0\% & 0.73 & [0.53, 0.88] & 0 & 7 \\
+gemini-3.5-flash\_\_conceptual\_\_t1.0\_med & single & 50 & 0.0\% & 3.0 & 86.0\% & 0.73 & [0.53, 0.88] & 0 & 7 \\
+gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & single & 50 & 0.0\% & 3.0 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+gemini-3.5-flash\_\_loose\_maryam\_\_t1.0\_med & single & 50 & 0.0\% & 3.0 & 74.0\% & 0.50 & [0.31, 0.70] & 0 & 13 \\
+gemini-3.5-flash\_\_standard\_\_t1.0\_med & single & 50 & 0.0\% & 3.0 & 74.0\% & 0.50 & [0.31, 0.72] & 0 & 13 \\
+gemini-3.5-flash\_\_strict\_\_t1.0\_med & single & 50 & 0.0\% & 3.0 & 52.0\% & 0.13 & [0.03, 0.28] & 0 & 24 \\
+margin(gemini-2.5-flash(untu),t=0.25) & margin\_cascade & 50 & 24.4\% & 3.34 & 82.0\% & 0.64 & [0.42, 0.84] & 2 & 7 \\
+margin(gemini-2.5-flash(cali),t=0.15) & margin\_cascade & 50 & 26.8\% & 3.57 & 80.0\% & 0.61 & [0.38, 0.80] & 2 & 8 \\
+margin(gemini-2.5-flash(cali),t=0.25) & margin\_cascade & 50 & 27.2\% & 3.61 & 80.0\% & 0.61 & [0.38, 0.80] & 2 & 8 \\
+margin(gemini-3.5-flash(untu),t=0.15) & margin\_cascade & 50 & 12.4\% & 4.19 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+margin(gemini-3.5-flash(loos),t=0.15) & margin\_cascade & 50 & 16.4\% & 4.57 & 80.0\% & 0.61 & [0.39, 0.80] & 1 & 9 \\
+margin(gemini-2.5-flash(untu),t=0.35) & margin\_cascade & 50 & 40.0\% & 4.84 & 84.0\% & 0.68 & [0.46, 0.87] & 2 & 6 \\
+disagree(2.5+3.5->gemini-4-neon) & cascade & 50 & 10.0\% & 4.96 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+3vote\_maj(prod+2.5+3.5) & cheap\_vote & 50 & 0.0\% & 5.0 & 86.0\% & 0.73 & [0.54, 0.88] & 0 & 7 \\
+margin(gemini-3.5-flash(cali),t=0.15) & margin\_cascade & 50 & 22.4\% & 5.15 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+margin(gemini-3.5-flash(cali),t=0.25) & margin\_cascade & 50 & 22.8\% & 5.19 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+margin(gemini-3.5-flash(untu),t=0.25) & margin\_cascade & 50 & 26.4\% & 5.53 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+disagree(prod+3.5->gemini-4-neon) & cascade & 50 & 17.6\% & 5.69 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+margin(gemini-2.5-flash(cali),t=0.35) & margin\_cascade & 50 & 50.4\% & 5.84 & 82.0\% & 0.64 & [0.42, 0.84] & 2 & 7 \\
+margin(gemini-3.5-flash(loos),t=0.25) & margin\_cascade & 50 & 34.4\% & 6.3 & 82.0\% & 0.65 & [0.44, 0.84] & 1 & 8 \\
+margin(gemini-3.5-flash(untu),t=0.35) & margin\_cascade & 50 & 39.6\% & 6.8 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+llm\_triage\_3tier(gemini-2.5-flash) & triage\_llm & 50 & 63.6\% & 7.41 & 86.0\% & 0.73 & [0.53, 0.88] & 0 & 7 \\
+llm\_triage\_2tier(gemini-2.5-flash) & triage\_llm & 50 & 63.6\% & 7.6 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+margin(gemini-3.5-flash(loos),t=0.35) & margin\_cascade & 50 & 48.8\% & 7.68 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+rule\_triage(explain|11-25w) & triage\_rule & 50 & 74.0\% & 7.88 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+margin(gemini-3.5-flash(cali),t=0.35) & margin\_cascade & 50 & 54.8\% & 8.26 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & single & 50 & 0.0\% & 9.6 & 84.0\% & 0.68 & [0.47, 0.88] & 1 & 7 \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_low & single & 50 & 0.0\% & 9.6 & 82.0\% & 0.65 & [0.43, 0.84] & 1 & 8 \\
+gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_high & single & 50 & 0.0\% & 16.0 & 82.0\% & 0.65 & [0.45, 0.84] & 0 & 9 \\
+gemini-4-neon\_\_calibrated\_gt\_\_t1.0\_high & single & 50 & 0.0\% & 16.0 & 80.0\% & 0.61 & [0.39, 0.80] & 1 & 9 \\
+gemini-4-neon\_\_conceptual\_\_t1.0\_high & single & 50 & 0.0\% & 16.0 & 78.0\% & 0.58 & [0.36, 0.76] & 0 & 11 \\
+gemini-4-neon\_\_standard\_\_t1.0\_high & single & 50 & 0.0\% & 16.0 & 66.0\% & 0.36 & [0.19, 0.55] & 0 & 17 \\
+gemini-4-neon\_\_strict\_\_t1.0\_high & single & 50 & 0.0\% & 16.0 & 50.0\% & 0.10 & [0.00, 0.22] & 0 & 25 \\
+\bottomrule
+\end{tabular}
+\end{table}

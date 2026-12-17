@@ -1,0 +1,23 @@
+{
+  "batch": "batch2",
+  "model": "gemini-4-neon",
+  "prompt": "untuned_baseline",
+  "run": 1,
+  "run_name": "gemini-4-neon__untuned_baseline__t1.0_low__run1",
+  "temperature": 1.0,
+  "thinking_level": "LOW",
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 18,
+  "timeout": 120,
+  "prompt_sha256": "c5d3e2ac39fd40f5",
+  "executed_at": "2026-12-16T15:51:55+00:00",
+  "n_items": 250,
+  "n_failed": 0,
+  "mean_latency_s": 7.85,
+  "p95_latency_s": 15.41,
+  "legacy_import": false,
+  "notes": "Held-out silver candidate on batch2 (seed=13)"
+}

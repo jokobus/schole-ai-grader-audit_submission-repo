@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Dataset Cleaning and Production Match Summary. Source: levelB\_2026-10-15 (non-research unique first plays). Matched 50/50 batch1 and 250/250 batch2.}
+\label{tab:cleaning}
+\begin{tabular}{lrrrrrr}
+\toprule
+batch & raw\_n & non\_attempts & clean\_n & prod\_pass\_raw & prod\_pass\_clean & reasons \\
+\midrule
+batch1 & 50 & 1 & 49 & 44.0\% & 44.9\% & explicit\_idk:1 \\
+batch2 & 250 & 4 & 246 & 44.4\% & 45.1\% & explicit\_idk:2; too\_short:2 \\
+batch\_all & 2089 & 28 & 2061 & 49.8\% & 50.5\% & explicit\_idk:16; punct\_only:4; too\_short:8 \\
+\bottomrule
+\end{tabular}
+\end{table}

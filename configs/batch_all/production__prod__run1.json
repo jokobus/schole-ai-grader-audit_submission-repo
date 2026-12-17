@@ -1,0 +1,23 @@
+{
+  "batch": "batch_all",
+  "model": "production",
+  "prompt": "prod",
+  "run": 1,
+  "run_name": "production__prod__run1",
+  "temperature": null,
+  "thinking_level": null,
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 10,
+  "timeout": 120,
+  "prompt_sha256": null,
+  "executed_at": null,
+  "n_items": 2089,
+  "n_failed": 0,
+  "mean_latency_s": null,
+  "p95_latency_s": null,
+  "legacy_import": true,
+  "notes": "Stored production grader verdicts extracted from levelB_2026-10-15/prod/activities.jsonl."
+}

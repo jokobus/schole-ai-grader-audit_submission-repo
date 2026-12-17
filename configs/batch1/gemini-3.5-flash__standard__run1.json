@@ -1,0 +1,21 @@
+{
+  "batch": "batch1",
+  "model": "gemini-3.5-flash",
+  "prompt": "standard",
+  "run": 1,
+  "run_name": "gemini-3.5-flash__standard__run1",
+  "temperature": 0.0,
+  "thinking_level": null,
+  "seed": null,
+  "include_rationale": false,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 6,
+  "timeout": 60,
+  "prompt_sha256": "aa099a461cf9e3f0",
+  "executed_at": "2026-11-26T13:39:41+00:00",
+  "n_items": 50,
+  "n_failed": 0,
+  "legacy_import": true,
+  "notes": "Backfilled config for initial pre-config run (temperature=0.0, no rationale, default thinking)."
+}

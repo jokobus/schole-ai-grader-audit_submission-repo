@@ -1,0 +1,23 @@
+{
+  "batch": "batch1__chain_degrade_style_answer_only_step2",
+  "model": "gemini-3.5-flash",
+  "prompt": "standard",
+  "run": 1,
+  "run_name": "gemini-3.5-flash__standard__t1.0_med__run1",
+  "temperature": 1.0,
+  "thinking_level": "MEDIUM",
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 25,
+  "timeout": 120,
+  "prompt_sha256": "aa099a461cf9e3f0",
+  "executed_at": "2026-12-09T12:02:46+00:00",
+  "n_items": 50,
+  "n_failed": 0,
+  "mean_latency_s": 2.86,
+  "p95_latency_s": 4.34,
+  "legacy_import": false,
+  "notes": ""
+}

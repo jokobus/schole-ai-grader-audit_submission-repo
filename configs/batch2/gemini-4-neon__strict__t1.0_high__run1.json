@@ -1,0 +1,23 @@
+{
+  "batch": "batch2",
+  "model": "gemini-4-neon",
+  "prompt": "strict",
+  "run": 1,
+  "run_name": "gemini-4-neon__strict__t1.0_high__run1",
+  "temperature": 1.0,
+  "thinking_level": "HIGH",
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 16,
+  "timeout": 120,
+  "prompt_sha256": "0655c109db2d4121",
+  "executed_at": "2026-12-16T15:41:51+00:00",
+  "n_items": 250,
+  "n_failed": 0,
+  "mean_latency_s": 8.41,
+  "p95_latency_s": 15.48,
+  "legacy_import": false,
+  "notes": "Held-out prompt grid on batch2 (seed=13)"
+}

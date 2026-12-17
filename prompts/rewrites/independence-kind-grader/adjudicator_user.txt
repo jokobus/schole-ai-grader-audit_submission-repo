@@ -1,0 +1,10 @@
+{scenario_line}Question: {question_text}
+
+Learner Answer:
+{user_answer}
+
+Independent Evaluation A:
+{grader_output}
+
+Independent Evaluation B:
+{reviewer_output}

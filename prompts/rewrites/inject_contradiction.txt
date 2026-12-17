@@ -1,0 +1,7 @@
+Rewrite the learner's answer below while keeping its fluent tone, but introduce ONE plausible-sounding subtle factual or conceptual contradiction against the core concept asked.
+
+{context_block}LEARNER ANSWER TO REWRITE:
+{user_answer}
+
+Return ONLY raw JSON (no markdown fences):
+{{"rewritten_answer": "<rewritten text>"}}

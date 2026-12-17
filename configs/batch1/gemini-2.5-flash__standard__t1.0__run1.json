@@ -1,0 +1,23 @@
+{
+  "batch": "batch1",
+  "model": "gemini-2.5-flash",
+  "prompt": "standard",
+  "run": 1,
+  "run_name": "gemini-2.5-flash__standard__t1.0__run1",
+  "temperature": 1.0,
+  "thinking_level": null,
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 20,
+  "timeout": 120,
+  "prompt_sha256": "aa099a461cf9e3f0",
+  "executed_at": "2026-12-09T11:04:06+00:00",
+  "n_items": 50,
+  "n_failed": 0,
+  "mean_latency_s": 3.63,
+  "p95_latency_s": 6.8,
+  "legacy_import": false,
+  "notes": ""
+}

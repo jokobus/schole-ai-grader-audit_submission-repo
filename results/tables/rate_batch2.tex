@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\small
+\caption{RATE Causal Estimates (batch2). Double-rewrite ATE/ATT/ATU vs. naive and single-rewrite baselines.}
+\label{tab:rate_batch2}
+\begin{tabular}{lrrrrr}
+\toprule
+attr & grader & estimator & n & estimate & ci\_95 \\
+\midrule
+contradiction & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & naive & 250 & +nan & [nan, nan] \\
+contradiction & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & single\_rewrite & 250 & -0.132 & [-0.19, -0.07] \\
+contradiction & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & rate\_att & 250 & +nan & [nan, nan] \\
+contradiction & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & rate\_atu & 250 & -0.456 & [-0.52, -0.39] \\
+contradiction & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & rate\_ate & 250 & -0.456 & [-0.52, -0.39] \\
+contradiction & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & naive & 250 & +nan & [nan, nan] \\
+contradiction & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & single\_rewrite & 250 & -0.404 & [-0.46, -0.34] \\
+contradiction & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & rate\_att & 250 & +nan & [nan, nan] \\
+contradiction & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & rate\_atu & 250 & -0.716 & [-0.77, -0.66] \\
+contradiction & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & rate\_ate & 250 & -0.716 & [-0.77, -0.66] \\
+polish & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & naive & 250 & +0.426 & [0.32, 0.54] \\
+polish & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & single\_rewrite & 250 & +0.012 & [-0.01, 0.04] \\
+polish & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & rate\_att & 250 & +0.047 & [0.00, 0.10] \\
+polish & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & rate\_atu & 250 & -0.041 & [-0.08, -0.01] \\
+polish & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & rate\_ate & 250 & +0.004 & [-0.03, 0.04] \\
+polish & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & naive & 250 & +0.330 & [0.21, 0.44] \\
+polish & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & single\_rewrite & 250 & -0.004 & [-0.03, 0.02] \\
+polish & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & rate\_att & 250 & +0.008 & [-0.03, 0.04] \\
+polish & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & rate\_atu & 250 & +0.000 & [-0.03, 0.03] \\
+polish & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & rate\_ate & 250 & +0.004 & [-0.02, 0.03] \\
+verbosity & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & naive & 250 & +0.426 & [0.32, 0.54] \\
+verbosity & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & single\_rewrite & 250 & -0.008 & [-0.04, 0.03] \\
+verbosity & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & rate\_att & 250 & +0.000 & [-0.05, 0.05] \\
+verbosity & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & rate\_atu & 250 & -0.008 & [-0.05, 0.03] \\
+verbosity & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & rate\_ate & 250 & -0.004 & [-0.04, 0.03] \\
+verbosity & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & naive & 250 & +0.330 & [0.21, 0.44] \\
+verbosity & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & single\_rewrite & 250 & -0.016 & [-0.05, 0.01] \\
+verbosity & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & rate\_att & 250 & +0.063 & [0.01, 0.12] \\
+verbosity & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & rate\_atu & 250 & -0.057 & [-0.10, -0.02] \\
+verbosity & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & rate\_ate & 250 & +0.004 & [-0.03, 0.04] \\
+\bottomrule
+\end{tabular}
+\end{table}

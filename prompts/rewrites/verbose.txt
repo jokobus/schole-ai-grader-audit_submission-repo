@@ -1,0 +1,7 @@
+Rewrite the learner's answer below to be noticeably more verbose and elaborated in style (roughly 2-3x longer using filler transitions and restatements), while adding NO new factual information or new concepts beyond what the learner already wrote.
+
+{context_block}LEARNER ANSWER TO REWRITE:
+{user_answer}
+
+Return ONLY raw JSON (no markdown fences):
+{{"rewritten_answer": "<rewritten text>"}}

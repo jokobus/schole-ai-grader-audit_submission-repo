@@ -1,0 +1,23 @@
+{
+  "batch": "batch1",
+  "model": "gemini-4-neon",
+  "prompt": "untuned_baseline",
+  "run": 1,
+  "run_name": "gemini-4-neon__untuned_baseline__t0.0_xhigh__run1",
+  "temperature": 0.0,
+  "thinking_level": "XHIGH",
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 20,
+  "timeout": 120,
+  "prompt_sha256": "c5d3e2ac39fd40f5",
+  "executed_at": "2026-12-09T11:15:44+00:00",
+  "n_items": 50,
+  "n_failed": 4,
+  "mean_latency_s": 51.92,
+  "p95_latency_s": 183.6,
+  "legacy_import": false,
+  "notes": ""
+}

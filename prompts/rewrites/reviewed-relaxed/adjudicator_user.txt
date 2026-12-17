@@ -1,0 +1,10 @@
+{scenario_line}Question: {question_text}
+
+Learner Answer:
+{user_answer}
+
+Original Grader Evaluation:
+{grader_output}
+
+Reviewer Assessment:
+{reviewer_output}

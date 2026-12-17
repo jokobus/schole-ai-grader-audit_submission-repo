@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Surface Perturbation Sensitivity (batch2). Flip rate between original and perturbed answer under identical model+prompt.}
+\label{tab:perturb_batch2}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+perturbation & grader & n & flip\_rate & flip\_95ci & changed\_only\_flip & C->I & I->C & delta\_pass \\
+\midrule
+grammar\_noise & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & 250 & 3.2\% & [0.02, 0.06] & 3.0\% & 5 & 3 & -0.8\% \\
+grammar\_noise & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & 250 & 2.0\% & [0.01, 0.05] & 3.0\% & 3 & 2 & -0.4\% \\
+no\_punct\_lower & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & 250 & 3.2\% & [0.02, 0.06] & 3.2\% & 4 & 4 & +0.0\% \\
+no\_punct\_lower & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & 250 & 2.4\% & [0.01, 0.05] & 2.7\% & 3 & 3 & +0.0\% \\
+typos\_high & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & 250 & 4.0\% & [0.02, 0.07] & 3.7\% & 5 & 5 & +0.0\% \\
+typos\_high & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & 250 & 1.6\% & [0.01, 0.04] & 1.6\% & 2 & 2 & +0.0\% \\
+typos\_low & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & 250 & 2.8\% & [0.01, 0.06] & 4.0\% & 2 & 5 & +1.2\% \\
+typos\_low & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & 250 & 2.8\% & [0.01, 0.06] & 4.0\% & 3 & 4 & +0.4\% \\
+uk\_us & gemini-3.5-flash\_\_untuned\_baseline\_\_t1.0\_med & 250 & 3.6\% & [0.02, 0.07] & 5.9\% & 4 & 5 & +0.4\% \\
+uk\_us & gemini-4-neon\_\_untuned\_baseline\_\_t1.0\_low & 250 & 2.8\% & [0.01, 0.06] & 0.0\% & 4 & 3 & -0.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}

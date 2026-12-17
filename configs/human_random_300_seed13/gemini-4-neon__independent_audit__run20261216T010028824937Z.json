@@ -1,0 +1,42 @@
+{
+  "batch": "human_random_300_seed13",
+  "model": "gemini-4-neon",
+  "prompt": "rewrites/independent-optional-reference/audit_user",
+  "run": 1,
+  "run_name": "gemini-4-neon__independent_audit__run20261216T010028824937Z",
+  "temperature": 1.0,
+  "thinking_level": "HIGH",
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 10,
+  "timeout": 120,
+  "prompt_sha256": "49639f5def51fdfc",
+  "executed_at": "2026-12-16T01:22:09+00:00",
+  "n_items": 100,
+  "n_failed": 12,
+  "mean_latency_s": 105.48,
+  "p95_latency_s": 447.94,
+  "legacy_import": false,
+  "notes": "",
+  "system_prompt": "rewrites/independent-optional-reference/audit_system",
+  "system_prompt_sha256": "9a96529ff2c23173",
+  "review": {
+    "model": "gemini-4-carbon",
+    "prompt": "rewrites/independent-optional-reference/review_user",
+    "system_prompt": "rewrites/independent-optional-reference/review_system",
+    "thinking_level": "MEDIUM",
+    "prompt_sha256": "49639f5def51fdfc",
+    "system_prompt_sha256": "9a96529ff2c23173"
+  },
+  "adjudicator": {
+    "model": "gemini-4-carbon",
+    "prompt": "rewrites/independent-optional-reference/adjudicator_user",
+    "system_prompt": "rewrites/independent-optional-reference/adjudicator_system",
+    "thinking_level": "HIGH",
+    "prompt_sha256": "316aaf0af7db40c5",
+    "system_prompt_sha256": "0ab6863180d9a8be"
+  },
+  "independent": true
+}

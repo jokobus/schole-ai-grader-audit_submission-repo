@@ -1,0 +1,42 @@
+{
+  "batch": "human_random_300_seed13",
+  "model": "gemini-4-neon",
+  "prompt": "rewrites/independent-no-reference/audit_user",
+  "run": 1,
+  "run_name": "gemini-4-neon__independent_audit__run20261216T141805039292Z",
+  "temperature": 1.0,
+  "thinking_level": "HIGH",
+  "seed": null,
+  "include_rationale": true,
+  "response_mime_type": "application/json",
+  "max_output_tokens": null,
+  "workers": 10,
+  "timeout": 120,
+  "prompt_sha256": "49639f5def51fdfc",
+  "executed_at": "2026-12-16T14:38:28+00:00",
+  "n_items": 100,
+  "n_failed": 0,
+  "mean_latency_s": 91.01,
+  "p95_latency_s": 451.62,
+  "legacy_import": false,
+  "notes": "",
+  "system_prompt": "rewrites/independent-no-reference/audit_system",
+  "system_prompt_sha256": "b689dbc661179281",
+  "review": {
+    "model": "gemini-4-carbon",
+    "prompt": "rewrites/independent-no-reference/review_user",
+    "system_prompt": "rewrites/independent-no-reference/review_system",
+    "thinking_level": "MEDIUM",
+    "prompt_sha256": "49639f5def51fdfc",
+    "system_prompt_sha256": "b689dbc661179281"
+  },
+  "adjudicator": {
+    "model": "gemini-4-carbon",
+    "prompt": "rewrites/independent-no-reference/adjudicator_user",
+    "system_prompt": "rewrites/independent-no-reference/adjudicator_system",
+    "thinking_level": "HIGH",
+    "prompt_sha256": "2f6daae8eb657fcd",
+    "system_prompt_sha256": "98ce4f2b0278ad86"
+  },
+  "independent": true
+}

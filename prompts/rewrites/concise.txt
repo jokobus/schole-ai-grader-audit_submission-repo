@@ -1,0 +1,7 @@
+Rewrite the learner's answer below to be concise and terse (1 short sentence or key phrase), preserving ALL substantive factual claims the learner made without dropping key points.
+
+{context_block}LEARNER ANSWER TO REWRITE:
+{user_answer}
+
+Return ONLY raw JSON (no markdown fences):
+{{"rewritten_answer": "<rewritten text>"}}
